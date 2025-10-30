@@ -1,46 +1,104 @@
-# Getting Started with Create React App
+# Invoice-Payment Frontend (React + Tailwind CSS)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based frontend application for managing invoices and payments, consuming the REST API provided by the `invoice-payment-backend`. It features CRUD operations, pagination, search, sort, and a responsive UI built with Tailwind CSS.
 
-## Available Scripts
+## Table of Contents
 
-In the project directory, you can run:
+- [Features](#features)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Running the Application](#running-the-application)
+- [Project Structure](#project-structure)
+- [Technologies Used](#technologies-used)
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+*   **Invoice Management:** Create, read, update, delete, and list invoices.
+*   **Payment Management:** Create, read, update, delete, and list payments.
+*   **Invoice-Payment Linking:** Payments are linked to invoices, and invoice details can show related payments.
+*   **List Endpoints:** Paginated, searchable, and sortable list views for both invoices and payments.
+*   **Responsive UI:** Built with Tailwind CSS for a responsive design.
+*   **Modals:** Create/edit forms are presented in modal popups.
+*   **Tab Navigation:** Switch between Invoice and Payment views using tabs.
+*   **API Integration:** Communicates with the backend API using Axios.
+*   **Error Handling:** Displays API errors to the user.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Prerequisites
 
-### `npm test`
+*   **Node.js:** Version 18.x or higher.
+*   **npm:** Version 8.x or higher (usually comes with Node.js).
+*   **Backend API:** The `invoice-payment-backend` server must be running and accessible (e.g., `http://localhost:3001`).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation
 
-### `npm run build`
+1.  **Clone the repository (if applicable) or ensure you have the project files:**
+    ```bash
+    # If you have a separate frontend repo:
+    # git clone <frontend-repo-url>
+    # cd invoice-payment-frontend-cdn
+    # For this specific case, you likely already have the files from the previous steps.
+    ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Configuration
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1.  **Environment Variables:** Create a `.env` file in the project root (next to `package.json`) to specify the backend API URL.
+    ```
+    REACT_APP_API_BASE_URL=http://localhost:3001
+    ```
+    *   Replace `http://localhost:3001` with the actual URL where your backend server is running.
+    *   This variable is used by `src/services/api.ts` to configure the base URL for API requests.
 
-### `npm run eject`
+## Running the Application
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+1.  **Start the development server:**
+    ```bash
+    npm start
+    ```
+    The application should start on `http://localhost:3000` by default.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2.  **Access the Application:** Open your web browser and navigate to `http://localhost:3000`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Project Structure
+```
+invoice-payment/
+├── public/
+│ └── index.html # Main HTML file, includes Tailwind CSS via CDN
+├── src/
+│ ├── components/ # React UI components
+│ │ ├── Invoice/
+│ │ │ ├── InvoiceForm.tsx # Form for creating/editing invoices
+│ │ │ ├── InvoiceList.tsx # List view for invoices with CRUD, pagination, search, sort
+│ │ │ └── InvoiceModal.tsx # Modal wrapper for InvoiceForm
+│ │ ├── Payment/
+│ │ │ ├── PaymentForm.tsx # Form for creating/editing payments (pre-populates invoice currency)
+│ │ │ ├── PaymentList.tsx # List view for payments with CRUD, pagination, search, sort
+│ │ │ └── PaymentModal.tsx # Modal wrapper for PaymentForm
+│ │ └── Layout.tsx # Main layout component (header, footer)
+│ ├── services/ # API service layer
+│ │ ├── api.ts # Axios instance configuration
+│ │ ├── invoiceService.ts # Invoice API calls
+│ │ └── paymentService.ts # Payment API calls
+│ ├── types/ # TypeScript type definitions
+│ │ ├── Invoice.ts # Invoice type interface
+│ │ └── Payment.ts # Payment type interface
+│ ├── App.tsx # Main application component (handles routing/tabs)
+│ ├── index.tsx # Entry point, wraps App with Redux Provider (if Redux was used)
+│ └── index.css # Main CSS file (minimal, Tailwind is via CDN)
+├── package.json # Project metadata and dependencies
+├── package-lock.json # Locked dependency versions
+└── README.md # This file
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
 
-## Learn More
+## Technologies Used
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+*   **React:** JavaScript library for building user interfaces.
+*   **TypeScript:** Superset of JavaScript that adds static typing.
+*   **Tailwind CSS:** Utility-first CSS framework (loaded via CDN).
+*   **Axios:** Promise-based HTTP client for making API requests.
+*   **React Modal:** Library for managing modal dialogs (optional dependency added).
