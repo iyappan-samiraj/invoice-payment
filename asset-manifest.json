@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/invoice-payment/static/css/main.e6c13ad2.css",
+    "main.js": "/invoice-payment/static/js/main.0ea09645.js",
+    "index.html": "/invoice-payment/index.html",
+    "main.e6c13ad2.css.map": "/invoice-payment/static/css/main.e6c13ad2.css.map",
+    "main.0ea09645.js.map": "/invoice-payment/static/js/main.0ea09645.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.0ea09645.js"
+  ]
+}
